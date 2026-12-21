@@ -33,7 +33,7 @@ def paint(picture, style):
     if STYLES[style] in PAINTINGS.files:            # one AI + a painting's 100 style numbers
         # TODO 3: paint the picture with the ONE any-style network and this painting's 100 style numbers.
         x = cv2.cvtColor(picture, cv2.COLOR_BGR2RGB).astype(np.float32)[None] / 255
-        y = any_style.run(None, {"content image" : x, any_style.get_inputs()[1] : PAINTINGS[STYLES[style]]})[0][0]
+        y = any_style.run(None, {"content_image" : x, any_style.get_inputs()[1].name : PAINTINGS[STYLES[style]]})[0][0]
         return cv2.cvtColor((np.clip(y, 0, 1) * 255).astype(np.uint8), cv2.COLOR_RGB2BGR)
     if style == len(STYLES) - 1:                    # (given) C: rules written by people: smooth colours, black lines on the edges
         edges = cv2.adaptiveThreshold(cv2.medianBlur(cv2.cvtColor(picture, cv2.COLOR_BGR2GRAY), 5), 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY, 9, 4)
